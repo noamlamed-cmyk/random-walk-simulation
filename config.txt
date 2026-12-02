@@ -1,0 +1,13 @@
+{
+    "num_simulations": 100,
+    "num_steps_in_simulation": 500,
+    "walk_func": "discrete_direction_non_uniform_probability",
+    "preferred_direction": "up",
+    "priority_level": 14,
+    "obstacle_func": "e",
+    "axis_num_obstacle": 1,
+    "cursed_gates_lst": "e",
+    "file_name": "project1",
+    "statistic_func": "get_average_distance_from_axes_after_n_steps",
+    "printer": "no"
+}

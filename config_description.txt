@@ -1,0 +1,25 @@
+Program execution is done by entering values in this configuration file. Some parameters are mandatory for the program to run, and some are optional.
+
+Mandatory parameters:
+
+1. num_simulations: Number of simulation runs (valid input: integer)
+2. num_steps_in_simulation: Number of steps performed in each run (valid input: integer)
+3. walk_func: Type of walking for which statistics are desired. There are 4 possible types of walks:["continues_direction_unit_range","continues_direction_random_range","discrete_direction_unit_range","discrete_direction_non_uniform_probability"]
+    1) continues_direction_unit_range: Random direction with uniform step size
+    2) continues_direction_random_range: Random direction and random step size
+    3) discrete_direction_unit_range: One of the four cardinal directions
+    4) discrete_direction_non_uniform_probability: One of the four cardinal directions with preference for one direction
+        4.1. preferred_direction: In case of the fourth type of walk, the desired direction must be entered. Options are: 'up', 'down', 'right', 'left', or 'axis origin'.
+        4.2. priority_level: Additionally, in case of the fourth type of walk, the preference level of the chosen direction must be provided (valid input: integer). For other types of walks, enter "E" for both of these parameters.
+4. file_name: Name of the file where the statistics will be saved (valid input: string)
+5. statistic_func: Type of statistics to be checked. Options are:["run_until_radius_bigger_than_10","get_side_changes_after_n_steps","get_average_distance_from_axes_after_n_steps","get_average_distance_after_n_steps"]
+    1) run_until_radius_bigger_than_10: Number of times on average required to exit a radius of 10
+    2) get_side_changes_after_n_steps: Average number of crossings of the Y-axis
+    3) get_average_distance_from_axes_after_n_steps: Average distance from the X-axis and Y-axis
+    4) get_average_distance_after_n_steps: Average distance from the origin
+
+Optional parameters:
+1. obstacle_func: Barrier function on the axis, preventing further movement after a certain number of steps. Options are: ['obstacle_on_x_axis','obstacle_on_y_axis']
+    1.1 axis_num_obstacle: Position of the obstacle (valid input: float)
+2. cursed_gates_lst: Gates of enchantment, a list of positions where if landed, are transferred to another location. Similarly, if a certain line is crossed on one of the axes, the position is transferred to another location. Valid input is a set of lists as shown in the example file.
+3. printer: if you want to draw path walk set "yes"
